@@ -1,0 +1,36 @@
+# Guia para agentes de desenvolvimento
+
+Estas orientações servem para Claude, Gemini, Codex e outros assistentes. Adapte o arquivo ao seu fluxo local e mantenha credenciais e dados pessoais fora dele.
+
+## Objetivo
+
+Mantenha o Tiling Ink como uma decoração de janelas minimalista para KWin no Plasma 6. Preserve a barra compacta, o título dinâmico à esquerda, os cantos retos e a distinção entre janelas ativas e inativas.
+
+## Antes de editar
+
+- Leia o README e o roteiro em `docs/testing.md`. Confira o estado do projeto e preserve alterações existentes.
+- Limite a mudança ao pedido. Use português brasileiro na documentação e nos relatos de teste.
+- Para mudanças no Aurorae, confirme a versão do ambiente-alvo e consulte o código correspondente do KDE.
+
+## Onde trabalhar
+
+- `themes/TilingInk/` contém o SVG, o arquivo de configuração e os metadados. Mantenha a pasta e o nome do arquivo rc compatíveis com o carregador.
+- `scripts/` cuida da instalação, atualização, importação de cores e remoção por usuário.
+- `tests/` contém os testes automatizados. Use diretórios temporários para simular o perfil do usuário.
+- `image-resources/` guarda capturas e referências. Use caminhos relativos e texto alternativo no README.
+
+## Limites
+
+Preserve o perfil real do usuário. Não aplique decorações, reinicie o KWin, instale pacotes ou altere preferências globais sem autorização explícita. Mantenha a instalação restrita ao tema e preserve os backups nas atualizações.
+
+## Verificação e entrega
+
+Execute na raiz do projeto os testes pertinentes à mudança.
+
+```bash
+python3 tests/validate_theme.py
+for arquivo in scripts/*.sh tests/*.sh; do bash -n "$arquivo" || exit 1; done
+bash tests/lifecycle.sh
+```
+
+Confira links e imagens ao editar a documentação. Informe arquivos alterados, comandos executados, resultados e pendências. Registre testes visuais separadamente dos testes automatizados.
